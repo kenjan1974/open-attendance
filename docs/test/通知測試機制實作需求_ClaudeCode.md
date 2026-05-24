@@ -396,10 +396,10 @@ npm install --save-dev @types/multer
 
 | 設定位置                                              | 正式值                                                         |
 | ----------------------------------------------------- | -------------------------------------------------------------- |
-| LINE Developers Console → Messaging API → Webhook URL | `https://attendance-api-prod.onrender.com/api/v1/line/webhook` |
+| LINE Developers Console → Messaging API → Webhook URL | `https://api.example.com/api/v1/line/webhook` |
 | `.env.development` → `LINE_CALLBACK_URL`              | 不影響正式環境（Render 有獨立環境變數）                        |
 
 Render 正式環境變數需確認：
 
-- `LINE_CALLBACK_URL=https://attendance-api-prod.onrender.com/api/v1/auth/line/callback`
+- `LINE_CALLBACK_URL=https://api.example.com/api/v1/auth/line/callback`
 - `NOTIFICATION_OVERRIDE_ENABLED=false`（或直接不設定）

@@ -120,7 +120,7 @@ git show origin/main:.github/workflows/promote.yml
 
 至少設定以下變數：
 
-- `VITE_API_BASE_URL=https://attendance-api-prod.onrender.com/api/v1`
+- `VITE_API_BASE_URL=https://api.example.com/api/v1`
 
 注意事項：
 
@@ -146,7 +146,7 @@ Admin 後台支援 LINE 一鍵登入（`POST /auth/line` → API 重導 LINE →
 1. 進入專案使用的 LINE Login channel。
 2. 切到 **LINE Login** 頁籤 → **Callback URL** 欄位，加入 admin 部署網址加上 `/auth/line/callback`。注意：Callback URL 是 **API 端的**路徑，不是 admin 路徑。
    - 開發機：`http://localhost:3000/api/v1/auth/line/callback`
-   - 正式環境：`https://attendance-api-prod.onrender.com/api/v1/auth/line/callback`
+   - 正式環境：`https://api.example.com/api/v1/auth/line/callback`
 3. 多個環境可直接以換行新增多筆。
 4. 同頁確認 **Web app** 已啟用、**Email address permission**（若有用到）已申請。
 5. 儲存。
@@ -157,7 +157,7 @@ API（Render Web Service）需要設：
 
 - `LINE_CHANNEL_ID`
 - `LINE_CHANNEL_SECRET`
-- `LINE_CALLBACK_URL=https://attendance-api-prod.onrender.com/api/v1/auth/line/callback`（**必須與 LINE Console 完全一致**）
+- `LINE_CALLBACK_URL=https://api.example.com/api/v1/auth/line/callback`（**必須與 LINE Console 完全一致**）
 - `FRONTEND_URL=https://你的-admin-domain.onrender.com`（API 換完 loginCode 後重導回 admin 用，不要加 `/api/v1`、不要 trailing slash）
 
 #### 3. 驗證
@@ -336,7 +336,7 @@ git push -u origin chore/bootstrap-workflows-main
 2. 點上方或左側的 `Environment`。
 3. 點 `Add Environment Variable`。
 4. Key 填 `VITE_API_BASE_URL`。
-5. Value 填 `https://attendance-api-prod.onrender.com/api/v1`。
+5. Value 填 `https://api.example.com/api/v1`。
 6. 點 `Save Changes` 或對應的儲存按鈕。
 
 ### 3. 補 SPA rewrite 規則

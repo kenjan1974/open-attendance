@@ -13,9 +13,9 @@
 *.p12
 *.jks
 key.properties
+# Generated Firebase config files should stay local.
 GoogleService-Info.plist
 google-services.json
-firebase_options.dart
 
 # Node
 node_modules/

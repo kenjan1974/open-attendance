@@ -247,7 +247,7 @@ describe('AuthService Apple mobile login', () => {
     configService = {
       get: jest.fn((_key: string, fallback?: string) => fallback),
       getOrThrow: jest.fn((key: string) =>
-        key === 'APPLE_CLIENT_ID' ? 'com.sandyarchfirm.attendanceApp' : 'secret',
+        key === 'APPLE_CLIENT_ID' ? 'org.openattendance.mobile' : 'secret',
       ),
     };
 
@@ -281,7 +281,7 @@ describe('AuthService Apple mobile login', () => {
       tempToken: 'signed-token',
     });
     expect(verifyIdTokenMock).toHaveBeenCalledWith('header.payload.signature', {
-      audience: 'com.sandyarchfirm.attendanceApp',
+      audience: 'org.openattendance.mobile',
       ignoreExpiration: false,
     });
     expect(jwtService.sign).toHaveBeenCalledWith(

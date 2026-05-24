@@ -30,7 +30,7 @@ val releaseKeyAlias = requireKeystoreProperty("keyAlias")
 val releaseKeyPassword = requireKeystoreProperty("keyPassword")
 
 android {
-    namespace = "com.sandyarchfirm.attendance_app"
+    namespace = "org.openattendance.mobile"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -46,7 +46,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.sandyarchfirm.attendance_app"
+        applicationId = "org.openattendance.mobile"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion  // LINE SDK 要求 >= 23；GPS/Wi-Fi 需 >= 21
@@ -54,7 +54,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         // LINE SDK Channel ID（執行期由 --dart-define 覆蓋）
-        manifestPlaceholders["line_channel_id"] = "2009275631"
+        manifestPlaceholders["line_channel_id"] = "YOUR_LINE_CHANNEL_ID"
     }
 
     signingConfigs {

@@ -14,7 +14,7 @@
     <true/>
     <key>provisioningProfiles</key>
     <dict>
-        <key>com.sandyarchfirm.attendanceApp</key>
+        <key>org.openattendance.mobile</key>
         <string>__IOS_APPSTORE_PROFILE_NAME__</string>
     </dict>
 </dict>

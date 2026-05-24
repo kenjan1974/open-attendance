@@ -14,7 +14,7 @@
     <string>&lt;none&gt;</string>
     <key>provisioningProfiles</key>
     <dict>
-        <key>com.sandyarchfirm.attendanceApp</key>
+        <key>org.openattendance.mobile</key>
         <string>AttendanceApp AdHoc</string>
     </dict>
 </dict>

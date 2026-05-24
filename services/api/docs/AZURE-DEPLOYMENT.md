@@ -44,7 +44,7 @@ Azure App Service (attendance-api)
 2. `App Service Plan`
    - 建議：Linux `Basic B1`
 3. `Web App`
-   - 例如：`attendance-api-prod`
+   - 例如：`your-api-app`
 4. `Application Insights`
    - 建議開啟，但要設定 daily cap
 5. `Custom Domain`（正式環境建議）

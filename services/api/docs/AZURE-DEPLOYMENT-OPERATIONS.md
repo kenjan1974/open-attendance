@@ -82,7 +82,7 @@ Azure Portal 路徑：
 建議填法：
 
 - Resource Group：`rg-attendance-prod`
-- Name：`attendance-api-prod`
+- Name：`your-api-app`
 - Publish：`Code`
 - Runtime stack：`Node 24`
 - Operating System：`Linux`
@@ -99,11 +99,11 @@ Azure Portal 路徑：
 
 建議後續建立：
 
-- Application Insights：`appi-attendance-api-prod`
+- Application Insights：`appi-your-api-app`
 
 ## Step 4：先完成 Web App 基本設定
 
-建立完成後，先進入 `attendance-api-prod` 做以下設定。
+建立完成後，先進入 `your-api-app` 做以下設定。
 
 ### 4.1 General settings
 
@@ -128,7 +128,7 @@ Azure Portal 路徑：
 1. `Monitoring`
 2. `Application Insights`
 
-若尚未啟用，請在這裡選 `Enable`，並建立或選取 `appi-attendance-api-prod`。
+若尚未啟用，請在這裡選 `Enable`，並建立或選取 `appi-your-api-app`。
 
 Linux Web App 建立畫面若無法直接勾選監控，這是目前實際的操作差異，不影響後續啟用 Application Insights。
 
@@ -185,9 +185,9 @@ FCM private key 建議：
 
 LINE 相關網址補充：
 
-1. 如果你現在先用 Azure 預設網域驗證 API，`LINE_CALLBACK_URL` 應改成 `https://attendance-api-prod.azurewebsites.net/api/v1/auth/line/callback`
+1. 如果你現在先用 Azure 預設網域驗證 API，`LINE_CALLBACK_URL` 應改成 `https://api.example.com/api/v1/auth/line/callback`
 2. `LINE_MESSAGING_WEBHOOK_URL` 不是這個 repo 會讀取的 Azure App Setting；它通常是到 LINE Developers Console 裡設定的 Webhook URL
-3. 若要讓 LINE Messaging Webhook 事件打到 Azure，請在 LINE Developers Console 把 Webhook URL 設成 `https://attendance-api-prod.azurewebsites.net/api/v1/line/webhook`
+3. 若要讓 LINE Messaging Webhook 事件打到 Azure，請在 LINE Developers Console 把 Webhook URL 設成 `https://api.example.com/api/v1/line/webhook`
 4. 如果你目前只是先測一般 API 的速度與停頓，不測 LINE Login / LINE Webhook，這兩個值可以先維持舊站，等確認 Azure 表現後再切
 
 設定完成後，記得 `Save`，讓 App Service 重新啟動一次。
@@ -231,7 +231,7 @@ az account set --subscription "<你的 Azure Subscription 名稱或 ID>"
 ```bash
 az webapp deploy \
   --resource-group rg-attendance-prod \
-  --name attendance-api-prod \
+  --name your-api-app \
   --src-path ./release.zip
 ```
 
@@ -243,7 +243,7 @@ az webapp deploy \
 
 手動部署完成後，先測 Azure 預設網址：
 
-- `https://attendance-api-prod.azurewebsites.net/api/v1/health`
+- `https://api.example.com/api/v1/health`
 
 若這裡不是 `status: ok`，先不要切任何正式流量。
 
@@ -264,7 +264,7 @@ GitHub Actions 若要直接部署到 App Service，最簡單的做法是用 publ
 
 Azure Portal 路徑：
 
-1. 進入 `attendance-api-prod`
+1. 進入 `your-api-app`
 2. `Overview`
 3. `Get publish profile`
 
@@ -297,7 +297,7 @@ GitHub 路徑：
 | 類型     | 名稱                   | 建議值                | 必填 | 用途                                                        |
 | -------- | ---------------------- | --------------------- | ---- | ----------------------------------------------------------- |
 | Variable | `AZURE_DEPLOY_ENABLED` | `true`                | 是   | 控制 `main` branch 上的 Azure deploy workflow 是否實際執行  |
-| Variable | `AZURE_WEBAPP_NAME`    | `attendance-api-prod` | 是   | 對應 Azure App Service 名稱，deploy action 會直接使用這個值 |
+| Variable | `AZURE_WEBAPP_NAME`    | `your-api-app` | 是   | 對應 Azure App Service 名稱，deploy action 會直接使用這個值 |
 
 ### 9.3 建立 GitHub Actions workflow
 
@@ -367,7 +367,7 @@ jobs:
 
 Azure Portal 路徑：
 
-1. 進入 `attendance-api-prod`
+1. 進入 `your-api-app`
 2. `Custom domains`
 3. `Add custom domain`
 
@@ -409,7 +409,7 @@ API 網址切換後，至少同步檢查：
 | -------- | ------------------------------ | ------------------------- | ---- | ------------------------------------------------ |
 | Secret   | `AZURE_WEBAPP_PUBLISH_PROFILE` | Azure publish profile XML | 是   | 讓 `azure/webapps-deploy` 可以存取 Azure Web App |
 | Variable | `AZURE_DEPLOY_ENABLED`         | `true`                    | 是   | 啟用 `main` 上的 Azure deploy workflow           |
-| Variable | `AZURE_WEBAPP_NAME`            | `attendance-api-prod`     | 是   | 指定部署目標 Web App 名稱                        |
+| Variable | `AZURE_WEBAPP_NAME`            | `your-api-app`     | 是   | 指定部署目標 Web App 名稱                        |
 
 如果未來你想把部分 env 從 Azure 改成 GitHub Actions 注入，也可以另外建立 repo secrets，但目前這個專案建議正式執行參數仍由 Azure App Settings 管理。
 

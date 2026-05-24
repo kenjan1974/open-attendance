@@ -99,7 +99,7 @@
 				<string>Editor</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>com.googleusercontent.apps.175926956913-g1o4q2a8sm885j4blvf9c3lndmguus7n</string>
+					<string>com.googleusercontent.apps.example</string>
 				</array>
 			</dict>
 		</array>

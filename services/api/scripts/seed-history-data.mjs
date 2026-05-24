@@ -14,7 +14,7 @@ const { Pool } = pg;
 const pool = new Pool({
   connectionString:
     process.env.DATABASE_URL ||
-    'postgresql://postgres.rawsrcrvoeapnmkrovse:eP6*8Ipxpgn0t%26z%5Eiveb@aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres',
+    'postgresql://postgres.example:password@localhost:5432/attendance',
   ssl: { rejectUnauthorized: false },
 });
 

@@ -41,7 +41,7 @@ GitHub 路徑：
 | 名稱                   | 值                    | 備註                                   |
 | ---------------------- | --------------------- | -------------------------------------- |
 | `AZURE_DEPLOY_ENABLED` | `true`                | 啟用 Azure App Service deploy workflow |
-| `AZURE_WEBAPP_NAME`    | `attendance-api-prod` | 必須與 Azure App Service 名稱完全一致  |
+| `AZURE_WEBAPP_NAME`    | `your-api-app` | 必須與 Azure App Service 名稱完全一致  |
 
 ### Secrets
 

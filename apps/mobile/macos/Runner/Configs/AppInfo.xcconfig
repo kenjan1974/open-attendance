@@ -8,7 +8,7 @@
 PRODUCT_NAME = attendance_app
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.sandyarchfirm.attendanceApp
+PRODUCT_BUNDLE_IDENTIFIER = org.openattendance.mobile
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.sandyarchfirm. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 OpenAttendance contributors. All rights reserved.

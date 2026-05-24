@@ -104,7 +104,6 @@ temp.txt
 .LSOverride
 
 # ============ Firebase & 第三方整合 ============
-/lib/firebase_options.dart  # 可選：通常由 flutterfire configure 生成
 google-services.json         # Android Firebase 配置（敏感）
 GoogleService-Info.plist     # iOS Firebase 配置（敏感）
 

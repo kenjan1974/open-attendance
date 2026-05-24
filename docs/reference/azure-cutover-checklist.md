@@ -20,7 +20,7 @@
 3. admin repo 的 GitHub variables / secrets 已設定完成
 4. api repo 的 GitHub variables / secrets 已設定完成
 5. Azure Web App 的 App Settings 已補齊正式 env
-6. Azure Web App `https://<app>.azurewebsites.net/api/v1/health` 回傳正常
+6. Azure Web App `https://your-api-app.azurewebsites.net/api/v1/health` 回傳正常
 7. Azure admin 預設網址可正常登入與呼叫 Azure API
 8. LINE callback 已準備好可切換到 Azure API 網址
 9. DNS 管理權限與變更窗口已確認

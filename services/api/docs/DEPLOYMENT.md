@@ -380,7 +380,7 @@ git push -u origin chore/bootstrap-workflows-main
 1. 點服務頁的 `Deploys` 或 `Events`。
 2. merge 一筆 `dev -> main` 的 PR 後，確認 Render 有出現新的 deployment。
 3. 等 deployment 狀態變成成功。
-4. 直接打開 `https://attendance-api-prod.onrender.com/api/v1/health`。
+4. 直接打開 `https://api.example.com/api/v1/health`。
 5. 確認回傳 `status: ok`。
 6. 再從 admin 正式站測一次登入或資料列表，確認沒有 CORS 錯誤。
 

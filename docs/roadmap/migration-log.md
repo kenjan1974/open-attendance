@@ -32,3 +32,10 @@
 - [x] API tests (`npm test -- --runInBand`, 25 suites/85 tests)
 - [x] Admin build (`npm run build`, only existing chunk size warning)
 - [x] Mobile analyze (`flutter analyze`)
+
+## 開源清理紀錄
+
+- [x] 敏感內部文件與上架素材已移至 private archive。
+- [x] Mobile bundle/package id 改為 `org.openattendance.mobile`。
+- [x] LINE/Google/Firebase 正式 ID 改為 placeholder。
+- [x] 新增公開版 `firebase_options.dart` placeholder 與 Firebase 設定範例檔。

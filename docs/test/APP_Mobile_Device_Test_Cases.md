@@ -102,7 +102,7 @@ adb reverse tcp:3000 tcp:3000
 # 執行
 flutter run \
   --dart-define=API_URL=http://localhost:3000/api/v1 \
-  --dart-define=LINE_CHANNEL_ID=2009275631
+  --dart-define=LINE_CHANNEL_ID=YOUR_LINE_CHANNEL_ID
 ```
 
 #### iOS 實體裝置
@@ -124,8 +124,8 @@ test -n "$mac_ip" || { echo "mac_ip 未設定，請先確認 Mac 已連上 Wi-Fi
 # 3. 執行（用裝置 ID 或名稱皆可）
 flutter run -d 00008120-001E090A3C87C01E \
   --dart-define=API_URL=http://$mac_ip:3000/api/v1 \
-  --dart-define=LINE_CHANNEL_ID=2009275631 \
-  --dart-define=GOOGLE_SERVER_CLIENT_ID=175926956913-28v783buhf3hj283lo66bm0qick25et5.apps.googleusercontent.com
+  --dart-define=LINE_CHANNEL_ID=YOUR_LINE_CHANNEL_ID \
+  --dart-define=GOOGLE_SERVER_CLIENT_ID=YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com
 ```
 
 > **取得 device_id 的其他方式：**
@@ -147,14 +147,14 @@ flutter run -d 00008120-001E090A3C87C01E \
 ```bash
 # 建置 Android APK
 flutter build apk \
-  --dart-define=API_URL=https://attendance-api-prod.onrender.com/api/v1 \
-  --dart-define=LINE_CHANNEL_ID=2009275631
+  --dart-define=API_URL=https://api.example.com/api/v1 \
+  --dart-define=LINE_CHANNEL_ID=YOUR_LINE_CHANNEL_ID
 # 產出位置：build/app/outputs/flutter-apk/app-release.apk
 
 # 建置 iOS IPA（需在 Mac 上執行）
 flutter build ipa \
-  --dart-define=API_URL=https://attendance-api-prod.onrender.com/api/v1 \
-  --dart-define=LINE_CHANNEL_ID=2009275631
+  --dart-define=API_URL=https://api.example.com/api/v1 \
+  --dart-define=LINE_CHANNEL_ID=YOUR_LINE_CHANNEL_ID
 # 產出後上傳至 TestFlight 供測試人員安裝
 ```
 

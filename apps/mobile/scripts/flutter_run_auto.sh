@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-line_channel_id="2009275631"
-google_server_client_id="175926956913-28v783buhf3hj283lo66bm0qick25et5.apps.googleusercontent.com"
+line_channel_id="YOUR_LINE_CHANNEL_ID"
+google_server_client_id="YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com"
 
 if ! command -v flutter >/dev/null 2>&1; then
   echo "[錯誤] 找不到 flutter 指令，請先確認 Flutter SDK 已安裝並加入 PATH。"

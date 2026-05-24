@@ -1,0 +1,9 @@
+{
+  "project_info": {
+    "project_number": "YOUR_FIREBASE_MESSAGING_SENDER_ID",
+    "project_id": "your-firebase-project-id",
+    "storage_bucket": "your-firebase-project-id.firebasestorage.app"
+  },
+  "client": [],
+  "configuration_version": "1"
+}

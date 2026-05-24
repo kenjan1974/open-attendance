@@ -1,4 +1,4 @@
-package com.sandyarchfirm.attendance_app
+package org.openattendance.mobile
 
 import android.os.Bundle
 import androidx.core.view.WindowCompat

@@ -9,7 +9,7 @@ class AppConfig {
   // 填入 LINE Developer Console 的 Channel ID
   static const String lineChannelId = String.fromEnvironment(
     'LINE_CHANNEL_ID',
-    defaultValue: '2009275631',
+    defaultValue: 'YOUR_LINE_CHANNEL_ID',
   );
 
   // Google OAuth Web Client ID，供 Android Google Sign-In 取得 server auth ID token
