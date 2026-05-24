@@ -42,6 +42,7 @@ Demo 管理員帳號：
 - 想理解 demo 帳號與 seed 範圍：[Demo Data](docs/getting-started/demo-data.md)。
 - 要跑 Flutter Mobile App：[Mobile Setup Guide](docs/getting-started/mobile-setup.md)。
 - 要接正式服務或私有設定：[Configuration And Secret Hygiene](docs/security/configuration.md)。
+- 要設定 CI/CD 或 Azure 部署：[GitHub Actions / Azure Settings Checklist](docs/reference/github-actions-azure-settings-checklist.md)、[Azure Cutover Checklist](docs/reference/azure-cutover-checklist.md)。詳細部署操作請見 `services/api/docs/` 與 `apps/admin/docs/`。
 - 要理解系統能力、架構與 Roadmap：[Docs Index](docs/README.md)、[System Overview](docs/system-overview.md)、[Feature Matrix](docs/features/feature-matrix.md)。
 
 ## 常用指令
