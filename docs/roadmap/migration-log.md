@@ -18,9 +18,17 @@
 - 遷移前已將 `app`、`docs` 的既有未提交修改各自 commit，確保來源快照來自乾淨 HEAD。
 - 第一階段只搬家，不重構、不改功能。
 
+## 已完成
+
+- [x] 建立 `apps/admin`、`apps/mobile`、`services/api`、`docs` 目錄結構。
+- [x] 建立根 `README.md`、`TODO.md`、`package.json`、`.gitignore`。
+- [x] 建立 root `.github/workflows/ci.yml`，改用 monorepo working-directory。
+- [x] 將 Azure deploy workflow 移到 root 並改為手動觸發。
+- [x] 子專案 Git hook setup 在 monorepo 下 no-op，避免 `npm ci` 改寫 root hooksPath。
+
 ## 驗證紀錄
 
-- [ ] API typecheck
-- [ ] API tests
-- [ ] Admin build
-- [ ] Mobile analyze
+- [x] API typecheck (`npm run typecheck`)
+- [x] API tests (`npm test -- --runInBand`, 25 suites/85 tests)
+- [x] Admin build (`npm run build`, only existing chunk size warning)
+- [x] Mobile analyze (`flutter analyze`)
