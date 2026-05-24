@@ -32,6 +32,9 @@ export class CompanySettings {
   @Column({ name: 'wifi_ssid', type: 'varchar', length: 100, nullable: true })
   wifiSsid: string | null;
 
+  @Column({ name: 'clock_ip_allowlist', type: 'text', nullable: true })
+  clockIpAllowlist: string | null;
+
   @Column({ name: 'overtime_rules_json', type: 'jsonb', nullable: true })
   overtimeRulesJson: Record<string, unknown> | null;
 

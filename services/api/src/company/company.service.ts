@@ -31,6 +31,7 @@ export class CompanyService {
       lng: settings.lng != null ? Number(settings.lng) : null,
       geoFenceRadius: settings.geoFenceRadius ?? 100,
       wifiSsid: settings.wifiSsid,
+      hasClockIpRestriction: Boolean(settings.clockIpAllowlist?.trim()),
     };
   }
 

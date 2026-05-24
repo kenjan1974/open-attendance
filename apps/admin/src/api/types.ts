@@ -19,6 +19,7 @@ export interface CompanySettings {
   lng: number | null;
   geoFenceRadius: number | null;
   wifiSsid: string | null;
+  clockIpAllowlist: string | null;
   lineChannelId: string | null;
   hrDepartmentId: string | null;
   createdAt: string;
@@ -32,6 +33,7 @@ export interface UpdateCompanySettingsPayload {
   lng?: number;
   geoFenceRadius?: number;
   wifiSsid?: string;
+  clockIpAllowlist?: string;
   lineChannelId?: string;
   lineChannelSecret?: string;
   hrDepartmentId?: string;

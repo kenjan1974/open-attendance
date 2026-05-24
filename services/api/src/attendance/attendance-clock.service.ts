@@ -41,7 +41,7 @@ export class AttendanceClockService {
     private readonly configService: ConfigService,
   ) {}
 
-  async clockIn(employeeId: string, dto: ClockInDto): Promise<Attendance> {
+  async clockIn(employeeId: string, dto: ClockInDto, clientIp?: string): Promise<Attendance> {
     const today = getTodayDateString();
 
     const existing = await this.attendanceRepository.findOne({
@@ -54,7 +54,10 @@ export class AttendanceClockService {
     const deviceHash = this.hashDeviceId(dto.deviceId);
     await this.assertDeviceAvailableForClockIn(employeeId, today, deviceHash);
 
-    const { method: resolvedMethod } = await this.locationService.validateLocationAndWifi(dto);
+    const { method: resolvedMethod } = await this.locationService.validateLocationAndWifi(
+      dto,
+      clientIp,
+    );
 
     const employee = await this.employeeRepository.findOne({
       where: { id: employeeId },
@@ -144,7 +147,7 @@ export class AttendanceClockService {
     return saved;
   }
 
-  async clockOut(employeeId: string, dto: ClockOutDto): Promise<Attendance> {
+  async clockOut(employeeId: string, dto: ClockOutDto, clientIp?: string): Promise<Attendance> {
     const today = getTodayDateString();
 
     let attendance = await this.attendanceRepository.findOne({
@@ -168,7 +171,10 @@ export class AttendanceClockService {
     const deviceHash = this.hashDeviceId(dto.deviceId);
     await this.assertDeviceAvailableForClockOut(employeeId, today, deviceHash);
 
-    const { method: resolvedMethod } = await this.locationService.validateLocationAndWifi(dto);
+    const { method: resolvedMethod } = await this.locationService.validateLocationAndWifi(
+      dto,
+      clientIp,
+    );
 
     const clockOutTime = new Date();
 

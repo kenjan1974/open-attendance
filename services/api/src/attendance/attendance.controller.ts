@@ -8,11 +8,13 @@ import {
   UploadedFile,
   BadRequestException,
   InternalServerErrorException,
+  Req,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse, ApiConsumes } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { randomUUID } from 'crypto';
+import type { Request } from 'express';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { verifyImageFile } from '../common/files/image-file.util';
 import { Employee } from '../employees/entities/employee.entity';
@@ -38,8 +40,8 @@ export class AttendanceController {
   @ApiResponse({ status: 200, description: '打卡成功' })
   @ApiResponse({ status: 400, description: '不在公司範圍 / Wi-Fi 不符' })
   @ApiResponse({ status: 409, description: '今日已打上班卡' })
-  clockIn(@CurrentUser() user: Employee, @Body() dto: ClockInDto) {
-    return this.clockService.clockIn(user.id, dto);
+  clockIn(@CurrentUser() user: Employee, @Body() dto: ClockInDto, @Req() req: Request) {
+    return this.clockService.clockIn(user.id, dto, this.resolveClientIp(req));
   }
 
   @Post('clock-out')
@@ -47,8 +49,8 @@ export class AttendanceController {
   @ApiResponse({ status: 200, description: '打卡成功' })
   @ApiResponse({ status: 400, description: '尚未打上班卡' })
   @ApiResponse({ status: 409, description: '今日已打下班卡' })
-  clockOut(@CurrentUser() user: Employee, @Body() dto: ClockOutDto) {
-    return this.clockService.clockOut(user.id, dto);
+  clockOut(@CurrentUser() user: Employee, @Body() dto: ClockOutDto, @Req() req: Request) {
+    return this.clockService.clockOut(user.id, dto, this.resolveClientIp(req));
   }
 
   @Get('today')
@@ -100,5 +102,11 @@ export class AttendanceController {
     }
 
     return { url };
+  }
+
+  private resolveClientIp(req: Request): string | undefined {
+    const forwardedFor = req.headers['x-forwarded-for'];
+    if (Array.isArray(forwardedFor)) return forwardedFor[0];
+    return forwardedFor ?? req.ip ?? req.socket.remoteAddress;
   }
 }

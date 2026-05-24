@@ -104,6 +104,22 @@ export default function CompanySettingsPage() {
           >
             <Input placeholder="留空則僅使用 GPS 驗證" />
           </Form.Item>
+          <Form.Item
+            label={
+              <span>
+                固定 IP 白名單{" "}
+                <Tooltip title="設定後，辦公室打卡來源 IP 必須符合清單；支援每行或逗號分隔，IPv4 可使用 CIDR。外勤打卡不受此限制。">
+                  <QuestionCircleOutlined style={{ color: "#999" }} />
+                </Tooltip>
+              </span>
+            }
+            name="clockIpAllowlist"
+          >
+            <Input.TextArea
+              rows={4}
+              placeholder={"例如：203.0.113.10\n198.51.100.0/24"}
+            />
+          </Form.Item>
           <Form.Item label="LINE Channel ID" name="lineChannelId">
             <Input />
           </Form.Item>
