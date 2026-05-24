@@ -167,6 +167,7 @@ const adminItems: MenuProps["items"] = [
       { key: "/company", icon: <BankOutlined />, label: "公司設定" },
       { key: "/departments", icon: <ApartmentOutlined />, label: "部門管理" },
       { key: "/employees", icon: <TeamOutlined />, label: "員工管理" },
+      { key: "/organization", icon: <ApartmentOutlined />, label: "組織圖" },
       { key: "/shifts", icon: <ClockCircleOutlined />, label: "班別設定" },
       { key: "/leave-types", icon: <CalendarOutlined />, label: "假別設定" },
       { key: "/leave-seniority", icon: <GiftOutlined />, label: "年資特休" },

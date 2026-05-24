@@ -14,6 +14,7 @@ const DashboardPage = lazy(() => import("../pages/DashboardPage"));
 const CompanySettingsPage = lazy(() => import("../pages/CompanySettingsPage"));
 const DepartmentsPage = lazy(() => import("../pages/DepartmentsPage"));
 const EmployeesPage = lazy(() => import("../pages/EmployeesPage"));
+const OrganizationPage = lazy(() => import("../pages/OrganizationPage"));
 const ShiftsPage = lazy(() => import("../pages/ShiftsPage"));
 const LeaveTypesPage = lazy(() => import("../pages/LeaveTypesPage"));
 const LeaveSeniorityPage = lazy(() => import("../pages/LeaveSeniorityPage"));
@@ -275,6 +276,14 @@ export const router = createBrowserRouter([
                 element: (
                   <LazyPage>
                     <EmployeesPage />
+                  </LazyPage>
+                ),
+              },
+              {
+                path: "organization",
+                element: (
+                  <LazyPage>
+                    <OrganizationPage />
                   </LazyPage>
                 ),
               },
