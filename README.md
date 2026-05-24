@@ -36,6 +36,14 @@ Demo 管理員帳號：
 
 完整流程請見 [Quickstart](docs/getting-started/quickstart.md)，demo seed 範圍請見 [Demo Data](docs/getting-started/demo-data.md)。
 
+## 文件閱讀路線
+
+- 只想跑起 API、Admin 與資料庫：[Quickstart](docs/getting-started/quickstart.md)。
+- 想理解 demo 帳號與 seed 範圍：[Demo Data](docs/getting-started/demo-data.md)。
+- 要跑 Flutter Mobile App：[Mobile Setup Guide](docs/getting-started/mobile-setup.md)。
+- 要接正式服務或私有設定：[Configuration And Secret Hygiene](docs/security/configuration.md)。
+- 要理解系統能力、架構與 Roadmap：[Docs Index](docs/README.md)、[System Overview](docs/system-overview.md)、[Feature Matrix](docs/features/feature-matrix.md)。
+
 ## 常用指令
 
 ```bash

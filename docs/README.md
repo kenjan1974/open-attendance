@@ -8,7 +8,8 @@
 2. [current-state.md](current-state.md) 確認目前已完成功能、延後項目與文件落差。
 3. [features/feature-matrix.md](features/feature-matrix.md) 查看開源前功能矩陣。
 4. [getting-started/quickstart.md](getting-started/quickstart.md) 啟動本機 demo。
-5. [roadmap/open-source-plan.md](roadmap/open-source-plan.md) 追蹤遷移、清理與開源功能增強計畫。
+5. [getting-started/mobile-setup.md](getting-started/mobile-setup.md) 設定並啟動 Flutter Mobile App。
+6. [roadmap/open-source-plan.md](roadmap/open-source-plan.md) 追蹤遷移、清理與開源功能增強計畫。
 
 ## 目前有效文件
 
@@ -19,6 +20,7 @@
 | [features/feature-matrix.md](features/feature-matrix.md) | 開源前功能矩陣與補強狀態。 |
 | [getting-started/quickstart.md](getting-started/quickstart.md) | 本機啟動、demo 登入與驗證指令。 |
 | [getting-started/demo-data.md](getting-started/demo-data.md) | 目前 seed 範圍與 demo data 補強目標。 |
+| [getting-started/mobile-setup.md](getting-started/mobile-setup.md) | Flutter Mobile App 的本機 API、Firebase、Google、LINE、Apple 與平台啟動設定。 |
 | [getting-started/screenshots.md](getting-started/screenshots.md) | 開源 README 與文件截圖清單。 |
 | [security/configuration.md](security/configuration.md) | 開源設定與敏感資訊清理清單。 |
 | [documentation-audit.md](documentation-audit.md) | 文件盤點結果與新舊文件對照。 |

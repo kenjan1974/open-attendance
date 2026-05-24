@@ -40,12 +40,9 @@ npm run test:web-e2e
 
 ## 文件入口
 
-- [../docs/README.md](../docs/README.md)
-- [../docs/system-overview.md](../docs/system-overview.md)
-- [../docs/current-state.md](../docs/current-state.md)
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-- [docs/IOS_RELEASE_GUIDE.md](docs/IOS_RELEASE_GUIDE.md)
-- [docs/ANDROID_RELEASE_GUIDE.md](docs/ANDROID_RELEASE_GUIDE.md)
+- [../../docs/README.md](../../docs/README.md)
+- [../../docs/system-overview.md](../../docs/system-overview.md)
+- [../../docs/current-state.md](../../docs/current-state.md)
+- [../../docs/getting-started/mobile-setup.md](../../docs/getting-started/mobile-setup.md)
 - [docs/APP_Development_Plan.md](docs/APP_Development_Plan.md)
 - [docs/APP_Tasks.md](docs/APP_Tasks.md)
-- [docs/Flutter_APP_Development.md](docs/Flutter_APP_Development.md)
