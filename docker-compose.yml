@@ -1,0 +1,91 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: open-attendance-postgres
+    environment:
+      POSTGRES_DB: open_attendance
+      POSTGRES_USER: open_attendance
+      POSTGRES_PASSWORD: open_attendance_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U open_attendance -d open_attendance"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    image: node:20-alpine
+    container_name: open-attendance-api
+    working_dir: /workspace/services/api
+    command: sh -c "npm ci && npm run migration:run && npm run seed:run && npm run start:dev"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      API_PREFIX: api/v1
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: open_attendance
+      DB_PASSWORD: open_attendance_dev_password
+      DB_NAME: open_attendance
+      DB_SSL: "false"
+      JWT_SECRET: open_attendance_dev_jwt_secret_min_32_chars
+      JWT_EXPIRES_IN: 24h
+      JWT_REFRESH_SECRET: open_attendance_dev_refresh_secret_min_32_chars
+      JWT_REFRESH_EXPIRES_IN: 7d
+      DEVICE_HASH_SECRET: open_attendance_dev_device_hash_secret_min_32_chars
+      CORS_ORIGINS: http://localhost:5173
+      ENCRYPTION_KEY: open_attendance_dev_encryption_32ch
+      LINE_CHANNEL_ID: YOUR_LINE_CHANNEL_ID
+      LINE_CHANNEL_SECRET: YOUR_LINE_CHANNEL_SECRET
+      LINE_CALLBACK_URL: http://localhost:3000/api/v1/auth/line/callback
+      LINE_MESSAGING_CHANNEL_ACCESS_TOKEN: YOUR_LINE_ACCESS_TOKEN
+      LINE_MESSAGING_CHANNEL_SECRET: YOUR_LINE_MESSAGING_SECRET
+      GOOGLE_IOS_CLIENT_ID: YOUR_GOOGLE_IOS_CLIENT_ID.apps.googleusercontent.com
+      GOOGLE_ANDROID_CLIENT_ID: YOUR_GOOGLE_ANDROID_CLIENT_ID.apps.googleusercontent.com
+      GOOGLE_WEB_CLIENT_ID: YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com
+      APPLE_CLIENT_ID: org.openattendance.mobile
+      SMTP_HOST: localhost
+      SMTP_PORT: 1025
+      SMTP_USER: dev@example.com
+      SMTP_PASSWORD: dev-password
+      SMTP_FROM: "Open Attendance <dev@example.com>"
+      APP_PUBLIC_URL: http://localhost:5173
+      FIREBASE_PROJECT_ID: YOUR_FIREBASE_PROJECT_ID
+      FIREBASE_PRIVATE_KEY_BASE64: ""
+      FIREBASE_CLIENT_EMAIL: firebase-adminsdk@example.iam.gserviceaccount.com
+      NOTIFICATION_OVERRIDE_ENABLED: "false"
+      SUPABASE_URL: https://YOUR_PROJECT_REF.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: YOUR_SUPABASE_SERVICE_ROLE_KEY
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/workspace
+      - api-node-modules:/workspace/services/api/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin:
+    image: node:20-alpine
+    container_name: open-attendance-admin
+    working_dir: /workspace/apps/admin
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_BASE_URL: http://localhost:3000/api/v1
+      VITE_APP_TITLE: Open Attendance
+      VITE_APP_VERSION: local
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/workspace
+      - admin-node-modules:/workspace/apps/admin/node_modules
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:
+  api-node-modules:
+  admin-node-modules:

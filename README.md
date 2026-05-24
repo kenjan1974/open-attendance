@@ -14,6 +14,28 @@ docs            規格、Roadmap、部署與操作文件
 scripts         monorepo 輔助腳本
 ```
 
+## Quickstart
+
+最短啟動路徑使用 Docker Compose：
+
+```bash
+docker compose up postgres api admin
+```
+
+啟動後可開啟：
+
+- Admin: http://localhost:5173
+- API: http://localhost:3000/api/v1
+
+Demo 管理員帳號：
+
+```text
+員工編號：ADMIN001
+密碼：Admin@1234
+```
+
+完整流程請見 [Quickstart](docs/getting-started/quickstart.md)，demo seed 範圍請見 [Demo Data](docs/getting-started/demo-data.md)。
+
 ## 常用指令
 
 ```bash
@@ -22,6 +44,12 @@ npm run dev:admin
 npm run test:api
 npm run build:admin
 npm run analyze:mobile
+./scripts/check-open-source-clean.sh
 ```
 
-詳細啟動流程與 demo seed 會在開源清理階段補齊。
+## 開源狀態
+
+- 遷移記錄：[Migration Log](docs/roadmap/migration-log.md)
+- 開源計畫：[Open Source Plan](docs/roadmap/open-source-plan.md)
+- 功能差距：[Open Source Feature Gap](docs/roadmap/open-source-feature-gap.md)
+- 敏感設定清單：[Configuration And Secret Hygiene](docs/security/configuration.md)
