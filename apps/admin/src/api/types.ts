@@ -256,6 +256,29 @@ export interface CreateHolidayPayload {
   type: "national_holiday" | "company_holiday" | "makeup_workday";
 }
 
+
+// ── 資訊中心 / 公告 ──────────────────────────────────────────────
+export interface Announcement {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+  isPublished: boolean;
+  publishedAt: string | null;
+  expiresAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AnnouncementPayload {
+  title?: string;
+  content?: string;
+  category?: string;
+  isPublished?: boolean;
+  publishedAt?: string | null;
+  expiresAt?: string | null;
+}
+
 // ── 認證 ──────────────────────────────────────────────────────
 export interface LoginResponse {
   accessToken: string;

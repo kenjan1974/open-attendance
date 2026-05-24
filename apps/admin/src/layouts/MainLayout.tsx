@@ -7,6 +7,7 @@ import {
   CalendarOutlined,
   GiftOutlined,
   InboxOutlined,
+  NotificationOutlined,
   UserOutlined,
   LogoutOutlined,
   AuditOutlined,
@@ -82,6 +83,7 @@ const selfServiceItems: MenuProps["items"] = [
       },
       { key: "/my/leave-balances", icon: <InboxOutlined />, label: "假期餘額" },
       { key: "/profile", icon: <SettingOutlined />, label: "個人設定" },
+      { key: "/announcements", icon: <NotificationOutlined />, label: "資訊中心" },
     ],
   },
 ];

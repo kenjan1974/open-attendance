@@ -22,6 +22,7 @@ import { OvertimeRequestsModule } from './overtime/overtime-requests.module';
 import { MakeupRequestsModule } from './makeup/makeup-requests.module';
 import { ReportsModule } from './reports/reports.module';
 import { AnomalyModule } from './anomaly/anomaly.module';
+import { AnnouncementsModule } from './announcements/announcements.module';
 
 @Module({
   imports: [
@@ -94,6 +95,7 @@ import { AnomalyModule } from './anomaly/anomaly.module';
     MakeupRequestsModule,
     ReportsModule,
     AnomalyModule,
+    AnnouncementsModule,
   ],
   controllers: [HealthController],
 })
