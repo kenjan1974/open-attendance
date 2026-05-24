@@ -34,7 +34,7 @@ Swagger 在非 production 環境可由 `/api-docs` 存取。
 | `src/reports/`       | 報表查詢與 Excel 匯出                |
 | `src/notifications/` | LINE、FCM、Email 通知與通知紀錄      |
 | `src/database/`      | TypeORM data source、migration、seed |
-| `docs/spec/`         | API 專案內規格、改善計劃與追蹤文件   |
+| `docs/spec/`         | API 專案內規格與部署參考文件         |
 
 ## 文件入口
 
@@ -42,6 +42,4 @@ Swagger 在非 production 環境可由 `/api-docs` 存取。
 - [../docs/system-overview.md](../docs/system-overview.md)
 - [../docs/current-state.md](../docs/current-state.md)
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) 說明單人維護版本的 GitHub CI + Auto Merge + Render Auto Deploy 流程。
-- [docs/spec/improvement-plan.md](docs/spec/improvement-plan.md) API 架構審查改善計劃與進度追蹤。
 - [../docs/specs/attendance-rules.md](../docs/specs/attendance-rules.md)
-- [docs/PROGRESS.md](docs/PROGRESS.md) 保留詳細的實作歷程與驗證記錄。

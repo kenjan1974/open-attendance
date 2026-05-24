@@ -1,6 +1,6 @@
 # 差勤管理系統現況
 
-本文件整理目前已確認的實作現況，以及舊文件與實作之間最重要的差異。若需追溯舊規劃，請改看 [archive/README.md](archive/README.md)。
+本文件整理目前已確認的實作現況、仍需注意的缺口，以及上線前建議檢查項目。
 
 ## 跨專案功能矩陣
 
@@ -17,32 +17,15 @@
 | 通知中心                   | 已完成                         | 無獨立頁面                           | 已完成                 | App 有通知頁；後端有通知紀錄與多管道發送。                            |
 | 個人帳戶功能               | API 已提供變更密碼 / 解除 LINE | 僅 header 身份顯示與登出             | 已完成                 | Admin 尚無獨立個人設定頁。                                            |
 
-## 已確認的文件差異
+## 上線前注意事項
 
-### 1. App 已不是「工作區外的外部專案」
-
-舊版 [GIT-WORKFLOW.md](GIT-WORKFLOW.md) 曾把 App 寫成獨立於 monorepo 外，但實際工作區目前同時包含 `api/`、`admin/`、`app/`、`docs/` 四個獨立 Git 倉庫。
-
-### 2. 多份文件把已完成功能寫成待開始
-
-以下能力在程式碼中已存在，但舊 phase 文件仍以待開始或進行中描述：
-
-- Admin 帳密登入與角色導覽。
-- Admin 報表中心的年度統計與自訂區間。
-- App 個人頁的變更密碼、LINE 解除綁定、關於系統。
-- API `attendance/monthly` 的 summary 與打卡方式欄位。
-
-### 3. 「下午半天班已移除」的說法已過時
-
-封存的 `Rules_Compliance_Fix_Plan.md` 曾記錄下午班邏輯已移除，但目前 `api/src/attendance/anomaly-detection.service.ts` 與 `attendance.service.ts` 仍實作下午半天班判定。現況應以程式碼與 [specs/attendance-rules.md](specs/attendance-rules.md) 為準。
-
-### 4. README 樣板已失真
-
-`admin/README.md`、`api/README.md`、`app/README.md` 原本都還是框架初始化樣板，未反映實際模組、啟動方式與文件入口。
+- App、Admin、API 已整併到 open-attendance monorepo，外部使用者應以根目錄 [README.md](../README.md) 與本文件作為主要入口。
+- 目前 API 仍保留「12:00 後視為下午半天班、13:30 後算遲到、17:30 應下班」規則；出勤規則以 [specs/attendance-rules.md](specs/attendance-rules.md) 為準。
+- 子專案 README 已改為實際模組、啟動方式與文件入口，不再保留開發歷程或任務追蹤文件。
 
 ## 目前仍應視為未完成或部分完成的項目
 
-下表依嚴重程度分為三類：**部分完成**（主流程可用，有特定 UI/邏輯缺口）、**延後**（已規劃但刻意延後實作）、**待開始**（Phase 5/6 整體未啟動）。
+下表依嚴重程度分為三類：**部分完成**（主流程可用，有特定 UI/邏輯缺口）、**延後**（已規劃但刻意延後實作）、**待開始**（正式上線前仍需檢查）。
 
 ### 部分完成
 
@@ -76,21 +59,21 @@
 
 | 專案    | 項目                                                                                           | 依據                                            |
 | ------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Admin   | Table 虛擬捲動（大資料量效能）、平板響應式調整                                                 | `admin/docs/PROGRESS.md` Phase 5                |
+| Admin   | Table 虛擬捲動（大資料量效能）、平板響應式調整                                                 | 開源後效能與響應式優化候選                     |
 | Admin   | Render Static Site 部署驗證、LINE Console Callback URL 設定、UAT                               | `admin/docs/DEPLOYMENT.md`                      |
-| App     | Android / iOS 明文傳輸設定移除（改 HTTPS only）—— 上線前必做                                   | `app/docs/spec/improvement-plan-overview.md` #1 |
-| API/App | Flutter APP 上架（TestFlight / Play Console）、正式網域 DNS、LINE 通知全情境測試、教育訓練文件 | `api/docs/PROGRESS.md` Phase 6                  |
+| App     | Android / iOS 明文傳輸設定移除（改 HTTPS only）—— 上線前必做                                   | Mobile 上線前安全檢查                          |
+| API/App | Flutter APP 上架（TestFlight / Play Console）、正式網域 DNS、LINE 通知全情境測試、教育訓練文件 | 正式部署前檢查                                  |
 
 ## 建議實作任務
 
 以下為尚未完成的剩餘工作項目。
 
-### 1. Admin Phase 5 剩餘優化
+### 1. Admin 剩餘優化
 
 - 視資料量評估是否需要 Table 虛擬捲動。
 - 補齊平板版型與主要表單/表格的響應式修正。
 
-### 2. Admin Phase 6 上線前工作
+### 2. Admin 上線前工作
 
 - 完成正式環境 API URL 切換。
 - Render Static Site 部署驗證。
@@ -107,4 +90,4 @@
 
 - 跨專案現況：以本檔與 [system-overview.md](system-overview.md) 為主。
 - 業務規則：以 `docs/specs/` 下的規格為主。
-- 專案內開發細節：保留在各子專案 `docs/`，但視為詳細歷程，不再當作唯一現況來源。
+- 子專案文件：只保留建置、部署、操作或子專案規格仍需要的公開文件。

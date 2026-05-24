@@ -97,4 +97,4 @@ Flutter App 的實際路由入口在 `app/lib/router/app_router.dart`，目前�
 - [specs/請假與補刷卡辦法.md](specs/請假與補刷卡辦法.md)：假別、請假單位與補卡規則。
 - [current-state.md](current-state.md)：跨專案實作現況與未完成項目。
 
-歷史 phase plan 與修正計畫已移至 [archive/README.md](archive/README.md)，僅供追溯，不再直接作為現況依據。
+後續功能差距請以 [features/feature-matrix.md](features/feature-matrix.md) 與 [roadmap/open-source-feature-gap.md](roadmap/open-source-feature-gap.md) 為準。

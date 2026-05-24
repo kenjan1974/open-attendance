@@ -2,7 +2,7 @@
 
 > **測試日期**：2026-03-08
 > **測試方式**：Playwright 自動化瀏覽器測試（Headless Chromium，1440×900）
-> **測試依據**：`docs/archive/phase-plans/Phase1_7_2_Frontend_Testing.md`
+> **測試依據**：Admin 前端自動化測試案例
 > **環境**：API `http://localhost:3000`、Admin `http://localhost:5173`
 
 ---

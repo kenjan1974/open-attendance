@@ -37,5 +37,4 @@ npx playwright test
 - [../docs/system-overview.md](../docs/system-overview.md)
 - [../docs/current-state.md](../docs/current-state.md)
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) 說明單人維護版本的 GitHub CI + Auto Merge + Render Auto Deploy 流程。
-- [docs/PROGRESS.md](docs/PROGRESS.md) 保留較細的 Admin 開發與測試歷程。
 - [docs/manual/index.html](docs/manual/index.html) 為 HTML 操作手冊原型。

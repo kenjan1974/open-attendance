@@ -44,5 +44,3 @@ npm run test:web-e2e
 - [../../docs/system-overview.md](../../docs/system-overview.md)
 - [../../docs/current-state.md](../../docs/current-state.md)
 - [../../docs/getting-started/mobile-setup.md](../../docs/getting-started/mobile-setup.md)
-- [docs/APP_Development_Plan.md](docs/APP_Development_Plan.md)
-- [docs/APP_Tasks.md](docs/APP_Tasks.md)
