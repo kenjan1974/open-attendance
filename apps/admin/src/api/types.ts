@@ -257,6 +257,27 @@ export interface CreateHolidayPayload {
 }
 
 
+
+// ── 排班 ──────────────────────────────────────────────────────
+export interface ScheduleAssignment {
+  id: string;
+  employeeId: string;
+  employee?: Employee;
+  date: string;
+  shiftId: string;
+  shift?: Shift;
+  note: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SchedulePayload {
+  employeeId: string;
+  date: string;
+  shiftId: string;
+  note?: string | null;
+}
+
 // ── 資訊中心 / 公告 ──────────────────────────────────────────────
 export interface Announcement {
   id: string;

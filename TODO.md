@@ -26,4 +26,4 @@
 - [x] 管理 Dashboard。
 - [x] 組織圖。
 - [x] 資訊中心 MVP。
-- [ ] 排班 MVP。
+- [x] 排班 MVP。
