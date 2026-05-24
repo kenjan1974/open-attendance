@@ -18,7 +18,7 @@
 - [x] 補根 README quickstart。
 - [x] 補 docker-compose。
 - [~] 補 demo seed。已文件化既有 seed；仍需補完整展示資料。
-- [x] 補 screenshots 與功能矩陣。
+- [~] 補 screenshots 與功能矩陣。已補功能矩陣與截圖清單；實際 screenshots 待 demo data 完整後產出。
 
 ## P3：開源前功能增強
 
