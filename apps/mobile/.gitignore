@@ -1,0 +1,112 @@
+# ============ Miscellaneous ============
+node_modules/
+playwright-report/
+test-results/
+tmp-static-root.png
+docs/fix/
+*.class
+*.log
+*.pyc
+*.swp
+*.swo
+*~
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# ============ IDE 編輯器 ============
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code
+# .vscode/  # 可選：如需納入 launch.json 等設定，請取消註解
+
+# Android Studio
+*.gradle
+*.iml
+
+# ============ Flutter/Dart 專案 ============
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/GeneratedPluginRegistrant.xml
+**/GeneratedPluginRegistrant.h
+**/GeneratedPluginRegistrant.m
+**/GeneratedPluginRegistrant.swift
+
+.dart_tool/
+.flutter/
+.flutter-plugins
+.flutter-plugins-dependencies
+.fvm/
+.pub-cache/
+.pub/
+/build/
+/coverage/
+pubspec.lock
+
+# ============ Symbolication & Obfuscation ============
+app.*.symbols
+app.*.map.json
+app-release.symbols
+
+# ============ Android 編譯產物 ============
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/.gradle/
+/android/local.properties
+/android/build/
+
+# ============ iOS 編譯產物 ============
+/ios/Pods/
+/ios/Podfile.lock
+/ios/Flutter/Flutter.podspec
+/ios/Flutter/Flutter-Debug.xcconfig
+/ios/Flutter/Flutter-Release.xcconfig
+/ios/Flutter/Generated.xcconfig
+
+# ============ Web & 其他平台 ============
+/web/assets/AssetManifest.json
+/web/assets/FontManifest.json
+/web/assets/NOTICES
+/web/flutter_service_worker.js
+
+/macos/Flutter/Flutter-Debug.xcconfig
+/macos/Flutter/Flutter-Release.xcconfig
+/macos/Flutter/GeneratedPluginRegistrant.swift
+
+/windows/flutter/generated_plugins.cmake
+/windows/flutter/flutter_windows.dll
+
+/linux/flutter/generated_plugins.cmake
+
+# ============ 環境變數 & 敏感資訊 ============
+.env
+.env.local
+.env.*.local
+/*.jks
+/*.keystore
+
+# ============ 系統檔案 ============
+Thumbs.db
+*.tmp
+temp.txt
+*.bak
+.AppleDouble
+.LSOverride
+
+# ============ Firebase & 第三方整合 ============
+/lib/firebase_options.dart  # 可選：通常由 flutterfire configure 生成
+google-services.json         # Android Firebase 配置（敏感）
+GoogleService-Info.plist     # iOS Firebase 配置（敏感）
+
+# ============ 暫存檔案 ============
+tmp/

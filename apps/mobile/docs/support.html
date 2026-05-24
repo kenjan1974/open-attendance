@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>差勤管理 App 支援中心</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f7fb;
+        --panel: #ffffff;
+        --text: #1f2430;
+        --muted: #5f6573;
+        --border: #d9dee8;
+        --accent: #193a6b;
+        --accent-soft: #eef3ff;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(180deg, #eef3ff 0%, var(--bg) 35%);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 20px 72px;
+      }
+
+      header,
+      section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        margin: 0 0 18px;
+        box-shadow: 0 10px 30px rgba(20, 32, 70, 0.06);
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 1.2rem;
+        color: var(--accent);
+      }
+
+      p,
+      li {
+        color: var(--text);
+      }
+
+      ul {
+        margin: 8px 0 0 22px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .note {
+        border-left: 4px solid var(--accent);
+        padding-left: 14px;
+        color: var(--muted);
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        background: var(--accent-soft);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      footer {
+        color: var(--muted);
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <h1>差勤管理 App 支援中心</h1>
+        <p class="muted">最後更新：2026-05-01</p>
+        <p>
+          本頁提供「差勤管理員工 App」的使用支援與聯絡方式，可作為 App Store
+          Connect 的 Support URL。
+        </p>
+      </header>
+
+      <section>
+        <h2>1. 我們可以協助哪些問題</h2>
+        <div class="card-grid">
+          <div class="card">
+            <strong>登入與帳號</strong>
+            <p>協助處理帳密登入、LINE 登入、帳號停用與登入異常。</p>
+          </div>
+          <div class="card">
+            <strong>打卡與定位</strong>
+            <p>協助確認打卡失敗、定位權限、Wi-Fi 條件與外勤打卡問題。</p>
+          </div>
+          <div class="card">
+            <strong>申請與簽核</strong>
+            <p>協助處理請假、補卡、加班送單失敗或簽核流程相關問題。</p>
+          </div>
+          <div class="card">
+            <strong>通知與資料查詢</strong>
+            <p>協助確認推播未收到、出勤日曆、工時報表與歷史紀錄顯示問題。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. 建議先自行確認</h2>
+        <ul>
+          <li>確認 App 已更新到最新版本。</li>
+          <li>確認手機的定位、通知與網路權限已開啟。</li>
+          <li>
+            若為登入問題，請先確認員工編號、密碼或 LINE 綁定狀態是否正確。
+          </li>
+          <li>若為打卡異常，請先截圖當前畫面，並記下發生時間與地點。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. 常見支援情境</h2>
+        <ul>
+          <li>無法登入：請提供員工編號、登入方式、錯誤訊息截圖與發生時間。</li>
+          <li>
+            無法打卡：請提供打卡頁畫面截圖、GPS 是否開啟、現場 Wi-Fi
+            名稱與實際位置。
+          </li>
+          <li>
+            請假或補卡送出失敗：請提供申請日期、假別或單據類型，以及畫面錯誤訊息。
+          </li>
+          <li>沒有收到推播：請提供手機型號、作業系統版本與 App 版本。</li>
+          <li>帳號刪除或停用：請聯繫公司管理者、人資或系統管理員協助處理。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. 支援聯絡方式</h2>
+        <p>如需人工協助，請聯繫人資、主管或公司資訊窗口。</p>
+        <ul>
+          <li>
+            技術支援信箱：<a href="mailto:kenjan.cheng@gmail.com"
+              >kenjan.cheng@gmail.com</a
+            >
+          </li>
+          <li>服務時間：週一至週五 09:30-18:00（GMT+8）</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. 隱私與帳號相關</h2>
+        <p>
+          若你想了解資料使用方式、資料保存、帳號停用或刪除流程，請同時參考
+          <a href="./privacy-policy.html">隱私權政策頁面</a>。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

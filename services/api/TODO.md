@@ -1,0 +1,90 @@
+# TODO
+
+> 建立原因：開始改善作業時，專案根目錄沒有既有 `TODO.md`；依工作規則補上目前階段追蹤。
+
+## 改善計劃進度
+
+- [x] 簽核中心已簽核歷史效能與篩選改善。
+  - [x] Phase 1：API 已簽核歷史改為年度預設、表單種類篩選與 server-side pagination。
+  - [x] Phase 2：API 新增已簽核申請人候選，且申請人篩選僅限目前使用者曾簽核過的人員。
+  - [x] Phase 3：App / Flutter Web 已簽核頁籤加入年度、表單種類、申請人篩選與捲動分頁。
+  - [x] Phase 4：Admin Web 審核中心頁面與已審核分頁表格。
+  - [x] Phase 5：整合驗證與文件收尾完成；2026-04-27 已通過 API typecheck/Jest、App analyze/test、Admin build/Vitest。
+- [x] P0：修正 `attendance.status` 與 `anomaly_records` constraints，並補集中狀態常數與回歸測試。
+- [x] P1：安全性補強。
+  - [x] 啟用全域 `ThrottlerGuard`，並補 login、refresh、LINE bind/mobile/binding-code、upload endpoints 限流。
+  - [x] 修正 LINE OAuth state 驗證與 token 傳遞方式。
+  - [x] 強化 LINE 綁定碼錯誤次數 / 鎖定。
+  - [x] LINE 綁定碼改為雜湊儲存。
+  - [x] 補齊請假、加班、補卡單筆詳情 ownership / approver / admin 權限檢查。
+  - [x] 強化檔案上傳 magic bytes 與 UUID 檔名。
+  - [x] 評估 private bucket + signed URL 權限策略：目前維持公開 URL 相容性，實作移至 P3 storage module 收斂時處理。
+- [x] P2：排程時區、多實例去重與跨資料交易一致性。
+  - [x] 所有 Cron job 加上 `timeZone: 'Asia/Taipei'`。
+  - [x] 新增 `cron_locks` 表與 `CronLockService`，以 DB 行級鎖防多實例重複執行。
+  - [x] 請假 create/cancel/reject 包入單一交易（save + adjustBalance 原子化）。
+  - [x] 補卡 create/approve 包入單一交易（save + attendance 寫入原子化）。
+  - [x] 加班 approve/reject 包入交易；通知統一在交易提交後發送。
+- [x] P3：拆分大型 service 與收斂工作日曆 / 設定 / storage 規則。
+  - [x] 階段一：抽出工具型 service（低風險）
+    - [x] `StorageModule`：`SupabaseStorageService` 由 attendance/ 搬至獨立 module。
+    - [x] `WorkCalendarService`：統一工作日 / 假日 / 補班日 / 日期分類邏輯（散落於 7 處 → 1 處）。
+    - [x] `CompanySettingsService`：5 分鐘 TTL cache + 寫入自動 invalidate；打卡 4 次 DB 查詢 → 1 次。
+    - [x] 修正 `LineBindingCode.code` nullable union metadata 回歸，明確指定 `varchar` 恢復 `pnpm run start:dev` 啟動。
+  - [x] 階段二：拆分大型 service
+    - [x] `AttendanceService` 拆分：AttendanceClockService / AttendanceQueryService / AttendanceLocationService / AttendanceSettlementService（共用工具抽至 `utils/attendance-time.util.ts`）。
+    - [x] `ReportsService` 拆分：ReportQueryService / PayrollCalculationService / ExcelExportService（共用工具抽至 `utils/report-helpers.util.ts`，原 `ReportsService` 保留為 facade）。
+- [x] P4：報表、通知與年度假期額度效能改善。
+  - [x] 報表假單查詢改以 SQL 日期 overlap 條件過濾。
+  - [x] 新增報表、簽核列表、通知裝置查詢使用的複合索引 migration。
+  - [x] 通知批次查 recipient / FCM device，並限制批次送發併發。
+  - [x] 年度假期額度初始化 / 生成改為一次載入年資規則並批次 upsert。
+- [x] P5：測試、CI 與依賴治理。
+  - [x] 補 P4 報表 overlap、通知批次、年度特休批次回歸測試。
+  - [x] 新增 `lint:check`、`lint:fix`、`typecheck`、`audit:high` scripts。
+  - [x] CI 加入不改檔的 lint/typecheck/high audit 檢查。
+  - [x] 統一使用 npm lockfile，移除 `pnpm-lock.yaml`。
+  - [x] `npm audit fix` 清除 high / critical findings；剩 moderate / low 需後續獨立治理。
+  - [x] 逐步收斂既有 ESLint warnings，並將 production 規則升回 error；test-only mock unsafe 規則保留 override。
+  - [x] 評估 moderate / low audit findings：移除未使用 `@nestjs/bull` / `bull` 與 deprecated `@types/exceljs`，剩 `firebase-admin` / `exceljs` / `typeorm` transitive findings 因 `--force` 會破壞性降級而記錄追蹤。
+  - [x] 2026-04-27 複驗：`lint:check`、`typecheck`、Jest 全測試與 high audit 均通過；audit 仍僅剩既有 moderate / low transitive findings。
+- [ ] P6：跨專案相容性驗證與文件收尾。
+  - [x] 2026-04-28：補齊 API / Admin Render Native Node Runtime 部署文件、Docker 服務遷移說明與首次設定注意事項。
+  - [x] 2026-04-30：補齊 admin / api 的 Azure 部署方案文件，保留 Render 與 Azure 兩條部署路徑供後續切換評估。
+  - [x] 2026-04-30：補齊 admin / api 的 Azure 實際操作版文件，涵蓋 Azure Portal 建立資源、GitHub Actions 與必要 secrets / variables 設定。
+  - [x] 2026-04-30：補齊 admin / api 的 Azure deploy workflow、GitHub Actions 設定表，並在 admin 補上 `staticwebapp.config.json` 以支援 SPA 深層路由 fallback。
+  - [x] 2026-05-01：補齊 API Azure 操作手冊的本機手動 ZIP 部署流程，供不變更 Render / 不走 CI/CD 先行驗證 Azure 效能與停頓改善。
+  - [x] 2026-05-01：補齊 app 的 iOS / Android 上架操作文件，涵蓋 Xcode / Android Studio、CLI 建置、TestFlight / Play 測試群組，以及測試後轉正式版流程。
+  - [x] 2026-05-01：補齊 app 的 Android release signingConfig、`key.properties` 範本、App Store ExportOptions 範本，以及 TestFlight / Google Play 正式發版 workflow。
+  - [x] 2026-05-01：補齊 app release workflows 的 GitHub Environments、production environment gate 與 `RELEASE_BRANCH` 分支限制，並更新 iOS / Android 發版文件。
+  - [x] 2026-05-01：補齊 iOS 上架文件中的 App Store 文案範本，包含行銷宣傳文字、描述、關鍵字與商店填寫建議。
+  - [x] 2026-05-01：新增 app GitHub Pages 用支援頁 `support.html`，並在 iOS 上架文件補上 Support URL 填寫說明。
+  - [x] 2026-05-02：API 補齊 Google Sign-In / Sign in with Apple 欄位、遷移、DTO、登入/綁定/解除綁定端點與環境變數範例；待人工執行 migration 並接續 App/Admin 端。
+  - [x] 2026-05-03：App/API 新增同裝置同日同卡別防代打；打卡送出裝置識別，API 以雜湊欄位阻擋同手機替不同員工重複上班或下班打卡。
+  - [x] 2026-05-03：API 停用 Wi-Fi 異常偵測，外勤打卡只列入外勤天數，不再產生或統計 `wifi_anomaly`。
+  - [x] 2026-05-04：Android Google Sign-In Play 內測 `sign_in_failed` code 10 已定位為 OAuth package/SHA 設定問題；Google Cloud / Firebase 補 `com.sandyarchfirm.attendance_app` 的 Play App Signing SHA-1 後已進到 API token 驗證階段。
+  - [x] 2026-05-04：API 已補 `GOOGLE_WEB_CLIENT_ID` audience 支援；Azure App Service 已設定 `GOOGLE_WEB_CLIENT_ID=175926956913-28v783buhf3hj283lo66bm0qick25et5.apps.googleusercontent.com` 並重新部署 API。
+  - [x] 2026-05-05：Play 測試版仍回 `Google ID token 無效`；API 診斷 log 確認 token audience 是舊 Web client `175926956913-rtol2kiubv23n7alnqfalsnkuvkt0n6c.apps.googleusercontent.com`。根因是同一帳號同時加入內部測試與封閉測試，且安裝連結實際拿到封閉測試舊版（手機 `versionCode=3`，內部測試最新為 `versionCode=5`），已記錄於 `app/docs/ANDROID_GOOGLE_SIGN_IN_PLAY_FIX.md`。
+  - [x] 2026-05-06：修正員工角色 DB constraint 未允許人事/會計（role 3/4），補 migration 放寬 `employees_role_check`，避免員工新增/編輯出現「操作錯誤」。
+  - [x] 2026-05-06：新增管理者觸發員工密碼重設流程；API 建立雜湊 reset token、SMTP 純文字重設信與公開重設端點，Admin 員工列表加入「重設密碼」按鈕與 `/reset-password` 公開頁。
+  - [x] 2026-05-07：修正 Azure App Service FCM private key 解析問題；API 啟動時驗證 Firebase private key，並支援 `FIREBASE_PRIVATE_KEY_BASE64` 避免 App Settings 換行跑版。
+  - [x] 2026-05-08：App 補 Android 15 edge-to-edge 設定；啟動時明確使用 `SystemUiMode.edgeToEdge`、AppBar overlay style 不再送出 system bar 顏色，並新增 Android 15 theme 將 cutout mode 設為 `always`，降低 Play Console 無邊框 deprecated API 警告來源。
+  - [x] 2026-05-08：App 依 Play Console 無邊框相容提示，在 Android `MainActivity.onCreate()` 呼叫 `WindowCompat.enableEdgeToEdge(window)`，並確認主要 Flutter `Scaffold` / `BottomNavigationBar` 已處理系統列插邊。
+  - [x] 2026-05-08：新增 `app/docs/LINE_LOGIN_EXTERNAL_TESTING.md`，記錄 LINE Login Channel `Developing` 導致外部客戶無法綁定、發布為 `Published` 或加入 `Tester` 的處理流程。
+  - [x] 2026-05-14：修正 App Wi-Fi 必要模式誤擋外勤打卡；未偵測到公司 Wi-Fi 時改進入外勤模式，不再只要求開啟 Wi-Fi。
+- [ ] P7：請假計算、簽核與連續假別規則統一化。
+  - [x] Phase 1：規格確認與資料模型調整（流產假子類型、特休需簽核、preview API contract）。
+  - [x] Phase 2：API canonical 請假計算、pending 扣抵與 approval flow 收斂。
+  - [x] Phase 3：Admin / App 表單改接 API preview，固定天數假別自動帶出結束日。
+  - [ ] Phase 4：舊資料回補、報表 / 薪資 / 差勤 / 餘額對帳。
+    - [x] T13：新增 `npm run leave:reconcile -- [--year 2026] [--output ./tmp/report.json]` dry-run / apply script，重算既有 `leave_requests.hours` 與 `leave_balances.used_days`。
+    - [x] T14：script 會輸出 request / balance / payroll diff JSON 報表，供回補前後核對。
+    - [x] T15：2026-04-30 已修正 reconciliation script 的日期時區、legacy 非工作日邊界收斂、重複請假單去重與非額度假別誤報；已完成 2026 dry-run → apply → post-apply dry-run，最終 request / balance / payroll / unresolved / missing balance diff 全為 0。後續另將 `LeaveRequestsService.create()` 的 overlap 檢查移入 advisory lock transaction，避免 race-condition 雙送再產生重複請假單，並已直接刪除現存 4 筆 duplicate 測試資料。
+  - [ ] Phase 5：測試案例、文件與核對紀錄收尾。
+  - [ ] 追蹤文件：[docs/specs/leave-request-unification-plan-2026-04-30.md](../docs/specs/leave-request-unification-plan-2026-04-30.md)
+- [ ] P8：開源前產品化與 NUEIP 功能差距收斂。
+  - [x] 2026-05-24：完成 NUEIP nuHRM 簡介/報價與本系統功能差距盤點，整理開源前 Roadmap，詳見 [docs/specs/open-source-feature-gap-nueip-2026-05-24.md](../docs/specs/open-source-feature-gap-nueip-2026-05-24.md)。
+  - [ ] P0：整理開源 README、demo seed、一鍵本機啟動、公開安全清單，並完成 P7 Phase 5 文件收尾。
+  - [ ] P1：排班 MVP、變形工時基礎規則、加班上限/結算設定、固定 IP 打卡。
+  - [ ] P2：資訊中心 MVP、組織圖視覺化、管理 Dashboard。
+  - [ ] P3：完整薪資、績效考核、BPM 表單設計器、Google/Microsoft 整合、考勤機拋接。

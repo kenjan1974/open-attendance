@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>差勤管理 App 隱私權政策</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f7fb;
+        --panel: #ffffff;
+        --text: #1f2430;
+        --muted: #5f6573;
+        --border: #d9dee8;
+        --accent: #193a6b;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(180deg, #eef3ff 0%, var(--bg) 35%);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 20px 72px;
+      }
+
+      header,
+      section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        margin: 0 0 18px;
+        box-shadow: 0 10px 30px rgba(20, 32, 70, 0.06);
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 1.2rem;
+        color: var(--accent);
+      }
+
+      p,
+      li {
+        color: var(--text);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      ul {
+        margin: 8px 0 0 22px;
+      }
+
+      .note {
+        border-left: 4px solid var(--accent);
+        padding-left: 14px;
+        color: var(--muted);
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      footer {
+        color: var(--muted);
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <h1>差勤管理 App 隱私權政策</h1>
+        <p class="muted">最後更新：2026-05-01</p>
+        <p>
+          本隱私權政策說明我們如何蒐集、使用、保存與保護你在使用「差勤管理員工
+          App」時提供的資料。
+        </p>
+      </header>
+
+      <section>
+        <h2>1. 適用範圍</h2>
+        <p>
+          本政策適用於差勤管理員工 App
+          及其相關服務，包含登入、打卡、請假、加班、補卡、通知、個人資料與簽核功能。
+        </p>
+      </section>
+
+      <section>
+        <h2>2. 我們蒐集的資料</h2>
+        <ul>
+          <li>帳號識別資料：員工編號、姓名、職稱、部門、角色權限。</li>
+          <li>
+            登入與驗證資料：帳密登入資訊、LINE 登入識別、JWT 或 refresh token。
+          </li>
+          <li>
+            差勤資料：打卡時間、打卡方式、打卡地點、Wi-Fi
+            SSID、外勤照片連結、月報表紀錄。
+          </li>
+          <li>申請資料：請假、加班、補卡、附件、簽核意見與狀態。</li>
+          <li>通知資料：推播 token、通知紀錄與閱讀狀態。</li>
+          <li>
+            系統使用資料：裝置型號、作業系統版本、錯誤紀錄、日誌與分析資訊。
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. 我們如何使用資料</h2>
+        <ul>
+          <li>提供登入、差勤、請假與簽核功能。</li>
+          <li>驗證使用者身分與保護帳號安全。</li>
+          <li>處理打卡、補卡、請假、加班與通知流程。</li>
+          <li>生成月報表、統計資料與管理報表。</li>
+          <li>排除系統問題、維持服務穩定與改善使用體驗。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. 資料保存與第三方服務</h2>
+        <p>
+          資料會保存於我們使用的雲端服務與資料庫中，並依公司內部資料保存規則管理。部分功能可能使用第三方服務，例如：
+        </p>
+        <ul>
+          <li>Firebase：推播通知與 App 測試分發。</li>
+          <li>Supabase / PostgreSQL：檔案與資料儲存。</li>
+          <li>LINE：登入與訊息通知。</li>
+        </ul>
+        <p class="note">
+          第三方服務僅在完成服務所必要的範圍內處理資料，我們不會將你的個人資料出售給任何第三方。
+        </p>
+      </section>
+
+      <section>
+        <h2>5. 資料保護</h2>
+        <p>
+          我們採取合理的技術與管理措施保護資料安全，例如權限控管、傳輸加密、憑證管理與存取稽核。但任何網路傳輸或電子儲存方式都無法保證百分之百安全。
+        </p>
+      </section>
+
+      <section>
+        <h2>6. 帳號刪除</h2>
+        <p>
+          若你的帳號需要停用或刪除，請聯繫公司管理者或系統管理員處理。帳號刪除後，與工作相關的歷史差勤與稽核紀錄可能會依法律、稽核與內部管理需求保留一段必要期間。
+        </p>
+      </section>
+
+      <section>
+        <h2>7. 聯絡我們</h2>
+        <p>若你對本政策有任何問題，請聯繫公司系統管理員或資訊窗口。</p>
+      </section>
+    </main>
+  </body>
+</html>

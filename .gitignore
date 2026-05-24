@@ -1,0 +1,45 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.jks
+key.properties
+GoogleService-Info.plist
+google-services.json
+firebase_options.dart
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+.npm/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+
+# Test / cache / temporary
+playwright-report/
+test-results/
+tmp/
+.cache/
+
+# Native build artifacts
+apps/mobile/ios/Pods/
+apps/mobile/ios/Flutter/Flutter.framework
+apps/mobile/ios/Flutter/Flutter.podspec
+apps/mobile/android/.gradle/
+apps/mobile/android/app/release/

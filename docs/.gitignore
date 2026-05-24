@@ -1,0 +1,15 @@
+# Windows Zone.Identifier metadata files
+*:Zone.Identifier
+
+# Test images
+test/images/
+
+# 子專案目錄（各自有獨立 git repo，不納入此 repo 版控）
+attendance-api/
+
+# 修復截圖與暫存工作檔案
+fix/
+.DS_Store
+
+
+tmp/
