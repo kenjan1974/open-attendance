@@ -10,6 +10,7 @@ import HomeRedirect from "../components/HomeRedirect";
 
 // Lazy-loaded pages
 const LoginPage = lazy(() => import("../pages/LoginPage"));
+const DashboardPage = lazy(() => import("../pages/DashboardPage"));
 const CompanySettingsPage = lazy(() => import("../pages/CompanySettingsPage"));
 const DepartmentsPage = lazy(() => import("../pages/DepartmentsPage"));
 const EmployeesPage = lazy(() => import("../pages/EmployeesPage"));
@@ -334,6 +335,14 @@ export const router = createBrowserRouter([
           {
             element: <ReportRoute />,
             children: [
+              {
+                path: "dashboard",
+                element: (
+                  <LazyPage>
+                    <DashboardPage />
+                  </LazyPage>
+                ),
+              },
               {
                 path: "reports/daily",
                 element: (

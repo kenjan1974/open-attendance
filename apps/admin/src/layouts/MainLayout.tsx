@@ -14,6 +14,7 @@ import {
   ThunderboltOutlined,
   EditOutlined,
   BarChartOutlined,
+  DashboardOutlined,
   TableOutlined,
   DollarOutlined,
   ExclamationCircleOutlined,
@@ -111,6 +112,11 @@ const reportItems: MenuProps["items"] = [
     label: "報表中心",
     type: "group",
     children: [
+      {
+        key: "/dashboard",
+        icon: <DashboardOutlined />,
+        label: "管理 Dashboard",
+      },
       {
         key: "/reports/daily",
         icon: <BarChartOutlined />,
