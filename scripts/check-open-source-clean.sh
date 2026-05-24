@@ -10,7 +10,7 @@ if git ls-files | grep -E "$sensitive_file_pattern" >/dev/null; then
   exit 1
 fi
 
-if git ls-files -z | xargs -0 rg -n --hidden --no-ignore-vcs "$identifier_patterns"; then
+if git grep -n -E "$identifier_patterns" -- . ':!scripts/check-open-source-clean.sh'; then
   echo "Potential sensitive identifier found."
   exit 1
 fi
