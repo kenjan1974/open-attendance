@@ -4,22 +4,22 @@ export class AddAttendanceDeviceGuard1700000044000 implements MigrationInterface
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
       ALTER TABLE attendance
-        ADD COLUMN clock_in_device_hash VARCHAR(64),
-        ADD COLUMN clock_in_device_platform VARCHAR(10),
-        ADD COLUMN clock_in_device_model VARCHAR(120),
-        ADD COLUMN clock_out_device_hash VARCHAR(64),
-        ADD COLUMN clock_out_device_platform VARCHAR(10),
-        ADD COLUMN clock_out_device_model VARCHAR(120);
+        ADD COLUMN IF NOT EXISTS clock_in_device_hash VARCHAR(64),
+        ADD COLUMN IF NOT EXISTS clock_in_device_platform VARCHAR(10),
+        ADD COLUMN IF NOT EXISTS clock_in_device_model VARCHAR(120),
+        ADD COLUMN IF NOT EXISTS clock_out_device_hash VARCHAR(64),
+        ADD COLUMN IF NOT EXISTS clock_out_device_platform VARCHAR(10),
+        ADD COLUMN IF NOT EXISTS clock_out_device_model VARCHAR(120);
     `);
 
     await queryRunner.query(`
-      CREATE INDEX idx_attendance_clock_in_device_day
+      CREATE INDEX IF NOT EXISTS idx_attendance_clock_in_device_day
         ON attendance(clock_in_device_hash, date)
         WHERE clock_in_device_hash IS NOT NULL AND clock_in IS NOT NULL;
     `);
 
     await queryRunner.query(`
-      CREATE INDEX idx_attendance_clock_out_device_day
+      CREATE INDEX IF NOT EXISTS idx_attendance_clock_out_device_day
         ON attendance(clock_out_device_hash, date)
         WHERE clock_out_device_hash IS NOT NULL AND clock_out IS NOT NULL;
     `);
