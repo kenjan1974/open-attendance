@@ -27,6 +27,12 @@ docker compose up postgres api admin
 - Admin: http://localhost:5173
 - API: http://localhost:3000/api/v1
 
+停止本機服務：
+
+```bash
+docker compose down
+```
+
 Demo 管理員帳號：
 
 ```text

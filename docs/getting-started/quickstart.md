@@ -25,6 +25,20 @@ API container 啟動時會自動執行 migration 與 seed。首次啟動會安�
 
 若啟動時出現 port already allocated 或 bind failed，請先停止佔用 `3000`、`5173`、`5432` 的本機服務，或調整 `docker-compose.yml` 的 port 對應。
 
+## 停止 Docker Compose 服務
+
+停止 API、Admin 與 PostgreSQL container：
+
+```bash
+docker compose down
+```
+
+此指令會保留 PostgreSQL volume，下次啟動仍會使用既有 demo 資料。若需要清空本機 demo 資料並重新 seed，請改用：
+
+```bash
+docker compose down -v
+```
+
 ## Demo 登入
 
 seed 會建立一個管理員帳號：
