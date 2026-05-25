@@ -16,6 +16,8 @@ scripts         monorepo 輔助腳本
 
 最短啟動路徑使用 Docker Compose：
 
+前置需求：需先安裝 Docker Desktop 或相容的 Docker Compose 環境，並確認本機 `3000`、`5173`、`5432` port 未被其他服務佔用。
+
 ```bash
 docker compose up postgres api admin
 ```

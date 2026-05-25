@@ -9,3 +9,4 @@
 ## 已完成
 
 - [x] 2026-05-25 複驗 Docker Compose Quickstart，可啟動 Postgres、API 與 Admin。
+- [x] 2026-05-25 補充 Quickstart Docker Compose 與 port 前置需求提醒。

@@ -5,6 +5,7 @@
 ## 前置需求
 
 - Docker Desktop 或相容的 Docker Compose 環境
+- 本機 `3000`、`5173`、`5432` port 未被其他服務佔用
 - Node.js 20（若選擇手動啟動）
 - Flutter SDK（只在需要驗證 mobile app 時使用）
 
@@ -21,6 +22,8 @@ docker compose up postgres api admin
 - PostgreSQL: localhost:5432
 
 API container 啟動時會自動執行 migration 與 seed。首次啟動會安裝 npm packages，因此需要較長時間。
+
+若啟動時出現 port already allocated 或 bind failed，請先停止佔用 `3000`、`5173`、`5432` 的本機服務，或調整 `docker-compose.yml` 的 port 對應。
 
 ## Demo 登入
 
